@@ -95,7 +95,7 @@ class Joueurs2ApplicationTests {
 	@Test
 	public void findByEquipeIdEquipe()
 	{
-		List<Joueur> joueurs = joueurRepository.findByEquipeIdEquipe(1L);
+		List<Joueur> joueurs = joueurRepository.findByEquipeIdEquipe(2L);
 		for (Joueur j : joueurs)
 		{
 			System.out.println(j);

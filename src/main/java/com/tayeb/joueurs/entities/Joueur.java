@@ -1,21 +1,45 @@
 package com.tayeb.joueurs.entities;
 
 import java.util.Date;
+
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.PastOrPresent;
+import org.springframework.format.annotation.DateTimeFormat;
+import jakarta.persistence.Temporal;
+import jakarta.persistence.TemporalType;
+
 @Entity
 public class Joueur {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long idJoueur;
+	
+	@NotNull
+	@Size(min = 4, max = 15)
 	private String nomJoueur;
+	
+	@DecimalMin(value = "0.1")
+	@DecimalMax(value = "1000.0")
 	private Double prixJoueur;
+	
+	@Temporal(TemporalType.DATE)
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
+	@PastOrPresent
 	private Date dateTransfert;
 	@ManyToOne
 	private Equipe equipe;
+	
 	public Joueur() {
 		super();
 	}

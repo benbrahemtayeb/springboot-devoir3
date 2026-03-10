@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.tayeb.joueurs.entities.Equipe;
 import com.tayeb.joueurs.entities.Joueur;
+import com.tayeb.joueurs.repos.EquipeRepository;
 import com.tayeb.joueurs.repos.JoueurRepository;
 
 @Service
@@ -16,6 +17,9 @@ public class JoueurServiceImpl implements JoueurService {
     @Autowired
     JoueurRepository joueurRepository;
 
+    @Autowired
+    EquipeRepository equipeRepository;
+    
     @Override
     public Joueur saveJoueur(Joueur p) { return joueurRepository.save(p); }
 
@@ -65,5 +69,9 @@ public class JoueurServiceImpl implements JoueurService {
     @Override
     public List<Joueur> trierJoueursNomsPrix() {
     	return joueurRepository.trierJoueursNomsPrix();
+    }
+    @Override
+    public List<Equipe> getAllEquipes() {
+        return equipeRepository.findAll();
     }
 }

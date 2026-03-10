@@ -21,4 +21,5 @@ public interface JoueurService {
     List<Joueur> findByEquipeIdCat(Long id);
     List<Joueur> findByOrderByNomJoueurAsc();
     List<Joueur> trierJoueursNomsPrix();
+    List<Equipe> getAllEquipes();
 }
